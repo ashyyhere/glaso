@@ -8,6 +8,8 @@ const results = find('results');
 const searchStatus = find('search-status');
 const exportStatus = find('export-status');
 const exportButton = find('export');
+const backgroundToggle = find('background');
+let transparent = false;
 const sliders = ['tilt-x', 'tilt-y', 'spin'].map(find);
 let selection = { track: starboy, artwork: null };
 let selectionVersion = 0;
@@ -23,7 +25,7 @@ function angles() {
 
 function renderPreview() {
   cancelAnimationFrame(renderFrame);
-  renderFrame = requestAnimationFrame(() => drawCard(preview, selection.track, selection.artwork, angles()));
+  renderFrame = requestAnimationFrame(() => drawCard(preview, selection.track, selection.artwork, angles(), { transparent }));
 }
 
 function updateAngles() {
@@ -127,6 +129,14 @@ find('reset').addEventListener('click', () => {
   updateAngles();
 });
 
+backgroundToggle.addEventListener('click', () => {
+  transparent = !transparent;
+  backgroundToggle.setAttribute('aria-checked', String(!transparent));
+  backgroundToggle.textContent = transparent ? 'Off' : 'On';
+  preview.classList.toggle('transparent', transparent);
+  renderPreview();
+});
+
 let drag;
 preview.addEventListener('pointerdown', event => {
   if (!event.isPrimary || event.button !== 0) return;
@@ -154,13 +164,14 @@ exportButton.addEventListener('click', async () => {
   exportStatus.textContent = 'Rendering PNG…';
   const { track, artwork } = selection;
   const pose = angles();
+  const options = { transparent };
   const dimension = Number(find('format').value);
   try {
     // Yield a frame so the status paints before rendering at full resolution.
     await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = dimension;
-    drawCard(canvas, track, artwork, pose);
+    drawCard(canvas, track, artwork, pose, options);
     const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
     if (!blob) throw new Error('PNG encoding failed');
     const url = URL.createObjectURL(blob);
