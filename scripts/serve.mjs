@@ -4,21 +4,18 @@ import { readFile } from 'node:fs/promises';
 const assets = new Map([
   ['/', ['index.html', 'text/html']],
   ['/index.html', ['index.html', 'text/html']],
+  ...['/studio', '/studio/', '/studio.html'].map(path => [path, ['studio.html', 'text/html']]),
   ['/style.css', ['style.css', 'text/css']],
-  ...['app', 'catalog', 'render'].map(name => ['/' + name + '.js', [name + '.js', 'text/javascript']]),
+  ...['app', 'catalog', 'home', 'render'].map(name => ['/' + name + '.js', [name + '.js', 'text/javascript']]),
 ]);
 
 const server = createServer(async (request, response) => {
   const path = new URL(request.url, 'http://localhost').pathname;
   const asset = assets.get(path);
-  if (!asset) {
-    response.writeHead(404).end();
-    return;
-  }
   try {
-    const [filename, type] = asset;
+    const [filename, type] = asset ?? ['404.html', 'text/html'];
     const contents = await readFile(new URL('../public/' + filename, import.meta.url));
-    response.writeHead(200, { 'Content-Type': type + '; charset=utf-8', 'Cache-Control': 'no-store' });
+    response.writeHead(asset ? 200 : 404, { 'Content-Type': type + '; charset=utf-8', 'Cache-Control': 'no-store' });
     response.end(contents);
   } catch {
     response.writeHead(500).end();

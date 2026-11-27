@@ -3,14 +3,12 @@ import { drawCard } from './render.js';
 
 const find = id => document.getElementById(id);
 const preview = find('preview');
-const showcase = find('showcase');
 const query = find('query');
 const results = find('results');
 const searchStatus = find('search-status');
 const exportStatus = find('export-status');
 const exportButton = find('export');
 const sliders = ['tilt-x', 'tilt-y', 'spin'].map(find);
-const defaultAngles = sliders.map(slider => Number(slider.defaultValue));
 let selection = { track: starboy, artwork: null };
 let selectionVersion = 0;
 let clearingSearch;
@@ -149,20 +147,6 @@ preview.addEventListener('pointermove', event => {
 
 preview.addEventListener('lostpointercapture', () => { drag = null; });
 
-const ticker = document.querySelector('.ticker');
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let scrollFrame;
-window.addEventListener('scroll', () => {
-  if (reduceMotion.matches || scrollFrame) return;
-  scrollFrame = requestAnimationFrame(() => {
-    const { top, bottom } = ticker.getBoundingClientRect();
-    if (top < innerHeight && bottom > 0) {
-      ticker.style.setProperty('--scroll-shift', (top - innerHeight) * .42 + 'px');
-    }
-    scrollFrame = null;
-  });
-}, { passive: true });
-
 exportButton.addEventListener('click', async () => {
   if (loadingArtwork || exporting) return;
   exporting = true;
@@ -197,31 +181,14 @@ exportButton.addEventListener('click', async () => {
   }
 });
 
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('reveal');
-      observer.unobserve(entry.target);
-    }
-  }, { threshold: .12 });
-  document.querySelectorAll('.hero-copy, .showcase, .studio-heading, .preview, .signature').forEach(node => observer.observe(node));
-}
-
 updateExportButton();
 updateAngles();
-drawCard(showcase, starboy, null, defaultAngles);
-const localArt = await loadArtwork(starboy.art);
-if (localArt) {
-  drawCard(showcase, starboy, localArt, defaultAngles);
-  if (!selectionVersion) updateSelection(starboy, localArt);
-} else {
-  const track = await getStarboy().catch(() => starboy);
-  const artwork = await loadArtwork(track.art);
-  drawCard(showcase, track, artwork, defaultAngles);
-  if (!selectionVersion) updateSelection(track, artwork);
-}
+const track = starboy;
+const localArt = await loadArtwork(track.art);
+const resolvedTrack = localArt ? track : await getStarboy().catch(() => track);
+const artwork = localArt || await loadArtwork(resolvedTrack.art);
 if (!selectionVersion) {
+  updateSelection(resolvedTrack, artwork);
   loadingArtwork = false;
   updateExportButton();
 }
