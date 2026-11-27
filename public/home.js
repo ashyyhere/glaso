@@ -6,6 +6,7 @@ const background = document.getElementById('showcase-backdrop');
 const stage = canvas.parentElement;
 const scene = document.getElementById('next');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const readout = ['x', 'y', 'z'].map(axis => document.getElementById('pose-' + axis));
 const pose = [10, -17, -8];
 let frame;
 
@@ -14,9 +15,11 @@ function updateScroll() {
   frame = requestAnimationFrame(() => {
     const cardProgress = Math.min(1, Math.max(0, scrollY / Math.max(280, stage.offsetHeight * .95)));
     stage.style.setProperty('--card-slide', (cardProgress * 16) + '%');
-    stage.style.setProperty('--card-tilt', (cardProgress * -22) + 'deg');
-    stage.style.setProperty('--card-turn', (cardProgress * 38) + 'deg');
-    stage.style.setProperty('--card-roll', (cardProgress * 13) + 'deg');
+    const angles = [-22, 38, 13].map(degrees => cardProgress * degrees);
+    ['tilt', 'turn', 'roll'].forEach((axis, index) => {
+      stage.style.setProperty('--card-' + axis, angles[index] + 'deg');
+      readout[index].textContent = ['X', 'Y', 'Z'][index] + ' ' + angles[index].toFixed(1) + '\u00b0';
+    });
     const bounds = scene.getBoundingClientRect();
     const progress = Math.max(0, Math.min(1, (innerHeight - bounds.top) / (innerHeight + bounds.height)));
     scene.style.setProperty('--slide-forward', (progress * 32 - 13) + 'vw');
