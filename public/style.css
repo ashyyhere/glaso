@@ -134,3 +134,32 @@ select, #export { width: 100%; margin-top: 8px; }
   #showcase { transform: translateY(-50%); }
   .pose-sketch > div { transform: rotateY(-12deg) rotateX(14deg) rotateZ(-14deg); }
 }
+
+/* The home poster uses grey stock and lets the cover provide its own color. */
+.home-page { --ink: #222322; --line: #b5b6b3; --accent: #484b49; background: #eeeeed; color: var(--ink); }
+.home-page .hero { --poster-pad: max(5.5vw, calc((100vw - 1130px) / 2)); background: #d9d9d7; color: var(--ink); }
+.home-page .showcase-stage { height: clamp(540px, 57vw, 710px); }
+.home-page #showcase-backdrop { filter: grayscale(1); opacity: .2; }
+.home-page .showcase-stage::before { background: linear-gradient(90deg, #eaeae8 0%, #eaeae8ed 31%, #d7d7d31a 67%); }
+.home-page .showcase-stage::after { opacity: .38; background:
+  repeating-linear-gradient(90deg, #454744 0 1px, transparent 1px 12px) left top / 100% 4px no-repeat,
+  repeating-linear-gradient(0deg, #454744 0 1px, transparent 1px 12px) left top / 4px 100% no-repeat; }
+.home-page .stage-type { -webkit-text-stroke-color: #64676277; right: 3vw; }
+.home-page .hero-copy { padding-block: 38px; }
+.home-page .hero-copy h1 { font-weight: 600; font-size: clamp(3.4rem, 6.7vw, 6.8rem); }
+.home-page .hero-copy h1 span + span { padding-left: 0; }
+.home-page .hero-copy .hero-description { border-color: #666a65; }
+.home-page .hero .meta, .home-page .projection [lang="ja"], .home-page .stage-header [lang="ja"], .home-page .scroll-arrow { color: #484b49; }
+.home-page .projection { border-color: #72756f73; }
+.home-page .hero-studio { background: #292b29; color: #f7f8f6; border: 1px solid #292b29; }
+.home-page .hero-studio:hover { background: #414641; color: #fff; border-color: #414641; }
+.home-page .showcase figcaption { background: #e4e5e2; border-color: #b5b6b3; }
+.home-page .scroll-section { background: #e7e8e5; }
+.home-page .next-layout { grid-template-columns: minmax(0, 1.16fr) minmax(0, .84fr); }
+@media (max-width: 690px) {
+  .home-page .showcase-stage { height: calc(min(86vw, 500px) + 273px); }
+  .home-page .showcase-stage::before { background: linear-gradient(0deg, #eaeae8 8%, #eaeae8ef 27%, #d7d7d31a 66%); }
+  .home-page .hero-copy { padding-block: 0 57px; }
+  .home-page .hero-copy h1 { font-size: clamp(2.85rem, 10vw, 4.5rem); }
+  .home-page .next-layout { grid-template-columns: minmax(0, 1fr); }
+}
