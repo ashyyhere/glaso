@@ -22,8 +22,7 @@ function updateScroll() {
     });
     const bounds = scene.getBoundingClientRect();
     const progress = Math.max(0, Math.min(1, (innerHeight - bounds.top) / (innerHeight + bounds.height)));
-    scene.style.setProperty('--slide-forward', (progress * 32 - 13) + 'vw');
-    scene.style.setProperty('--slide-back', (-progress * 32 - 3) + 'vw');
+    scene.style.setProperty('--sketch-turn', (progress * 66 - 35) + 'deg');
     frame = null;
   });
 }

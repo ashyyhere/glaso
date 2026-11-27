@@ -67,10 +67,11 @@ figcaption a { white-space: nowrap; }
 .scroll-arrow { color: var(--accent); font-size: 1.6rem; animation: scroll-cue 1.5s ease-out 2; }
 @keyframes scroll-cue { 60% { transform: translateY(5px); } }
 .scroll-section { background: #dddce1; padding: clamp(40px, 7vw, 100px) 0; overflow: hidden; }
-.moving-type { color: var(--ink); white-space: nowrap; font: 400 clamp(2.25rem, 5.3vw, 5rem)/1.05 Barlow, Arial, sans-serif; letter-spacing: -.025em; padding-left: 16vw; }
-.moving-type div:first-child { transform: translateX(var(--slide-forward, 0px)); }
-.moving-type div:last-child { font-size: .58em; line-height: 1.2; letter-spacing: 0; padding: .2em 0 0 28vw; transform: translateX(var(--slide-back, 0px)); }
-.next-copy { padding-top: clamp(48px, 9vw, 130px); }
+.next-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.pose-sketch { position: relative; min-height: clamp(160px, 24vw, 280px); display: grid; place-items: center; perspective: 500px; background: linear-gradient(var(--line), var(--line)) center / 1px 100% no-repeat, linear-gradient(90deg, var(--line), var(--line)) center / 100% 1px no-repeat; }
+.pose-sketch > div { position: relative; width: clamp(72px, 14vw, 158px); aspect-ratio: 3 / 4; border: 1px solid var(--accent); transform: rotateY(var(--sketch-turn, -12deg)) rotateX(14deg) rotateZ(-14deg); }
+.pose-sketch > div::before { content: ""; position: absolute; inset: 12% 14% 34%; border: 1px solid var(--accent); }
+.pose-sketch > div::after { content: ""; position: absolute; inset: 78% 14% auto; height: 1px; background: var(--accent); }
 .next-copy .meta { margin-bottom: 8px; }
 .next-copy h2 { margin-bottom: 18px; font-size: clamp(2.65rem, 5.1vw, 5rem); }
 footer { border-top: 1px solid var(--line); }
@@ -117,11 +118,12 @@ select, #export { width: 100%; margin-top: 8px; }
   .projection { margin-top: 18px; }
   .showcase-stage::after { opacity: .28; }
   .preview { position: static; }
+  .next-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .scroll-arrow, .signature::after { animation: none; }
   .signature::after { display: none; }
   #showcase { transform: translateY(-50%); }
-  .moving-type div:first-child, .moving-type div:last-child { transform: none; }
+  .pose-sketch > div { transform: rotateY(-12deg) rotateX(14deg) rotateZ(-14deg); }
 }
