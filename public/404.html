@@ -16,10 +16,41 @@
   <nav aria-label="Main"><a href="/">Home</a><a href="/studio" >Studio</a></nav>
 </header>
 <main class="missing wrap">
-  <h1 class="error-code" data-code="404">404</h1>
+  <h1 class="error-code" aria-label="404"><span aria-hidden="true">404</span></h1>
   <p>That page couldn’t be found.</p>
   <a class="button" href="/">Back home</a>
 </main>
 <footer class="wrap"><a class="brand" href="/" aria-label="Glaso home">glaso<i>.</i></a><span class="signature" data-text="ashyyhere">ashyyhere</span></footer>
+<script>
+  const digits = document.querySelector('.error-code span');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const glyphs = '0123456789ABCDEF';
+  const code = '404';
+  let timer;
+
+  function scramble(frame = 0) {
+    if (motion.matches || document.hidden) return;
+    if (frame === 15) {
+      digits.textContent = code;
+      timer = setTimeout(scramble, 3600);
+      return;
+    }
+    const solved = Math.max(0, Math.floor((frame - 5) / 3));
+    digits.textContent = Array.from(code, (digit, index) =>
+      index < solved ? digit : glyphs[Math.floor(Math.random() * glyphs.length)]
+    ).join('');
+    timer = setTimeout(() => scramble(frame + 1), 57);
+  }
+
+  function syncMotion(delay) {
+    clearTimeout(timer);
+    digits.textContent = code;
+    if (!motion.matches && !document.hidden) timer = setTimeout(scramble, delay);
+  }
+
+  motion.addEventListener('change', () => syncMotion(300));
+  document.addEventListener('visibilitychange', () => syncMotion(300));
+  syncMotion(220);
+</script>
 </body>
 </html>

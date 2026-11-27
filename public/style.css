@@ -112,19 +112,7 @@ input[type=range] { width: 100%; min-height: 30px; margin: 2px 0; accent-color: 
 select, #export { width: 100%; margin-top: 8px; }
 .error-page { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; }
 .missing { min-width: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-block: 52px; }
-.missing .error-code { position: relative; isolation: isolate; font: 700 clamp(6.4rem, 27vw, 20rem)/.78 var(--display); letter-spacing: -.06em; margin-bottom: 26px; }
-.error-code::before, .error-code::after { content: attr(data-code) / ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; }
-.error-code::before { color: #b02e48; clip-path: inset(22% 0 53%); animation: error-slice 3.8s steps(1, end) infinite; }
-.error-code::after { color: #267a80; clip-path: inset(66% 0 14%); animation: error-slice 3.8s steps(1, end) infinite reverse; }
-@keyframes error-slice {
-  0%, 12%, 53%, 76%, 100% { opacity: 0; transform: translateX(0); }
-  13%, 77% { opacity: .84; transform: translate(-.029em, -.014em); }
-  15%, 79% { opacity: .7; transform: translate(.034em, .01em); }
-  18%, 81% { opacity: 0; transform: translateX(0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .error-code::before, .error-code::after { animation: none; }
-}
+.missing .error-code { font: 700 clamp(5rem, 22vw, 16rem)/.86 var(--mono); letter-spacing: -.1em; padding-right: .1em; margin-bottom: 26px; }
 @media (max-width: 690px) {
   .studio-grid { grid-template-columns: minmax(0, 1fr); }
   .showcase-stage { height: calc(min(86vw, 500px) + 296px); }
