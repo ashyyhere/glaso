@@ -67,9 +67,9 @@ figcaption a { white-space: nowrap; }
 .scroll-arrow { color: var(--accent); font-size: 1.6rem; animation: scroll-cue 1.5s ease-out 2; }
 @keyframes scroll-cue { 60% { transform: translateY(5px); } }
 .scroll-section { background: #dddce1; padding: clamp(40px, 7vw, 100px) 0; overflow: hidden; }
-.moving-type { color: var(--ink); white-space: nowrap; font: 500 clamp(3.4rem, 10vw, 9rem)/.87 var(--display); letter-spacing: -.07em; padding-left: 16vw; }
+.moving-type { color: var(--ink); white-space: nowrap; font: 400 clamp(2.25rem, 5.3vw, 5rem)/1.05 Barlow, Arial, sans-serif; letter-spacing: -.025em; padding-left: 16vw; }
 .moving-type div:first-child { transform: translateX(var(--slide-forward, 0px)); }
-.moving-type div:last-child { font: 500 .43em/1.2 Barlow, Arial, sans-serif; letter-spacing: -.035em; padding: .2em 0 0 28vw; transform: translateX(var(--slide-back, 0px)); }
+.moving-type div:last-child { font-size: .58em; line-height: 1.2; letter-spacing: 0; padding: .2em 0 0 28vw; transform: translateX(var(--slide-back, 0px)); }
 .next-copy { padding-top: clamp(48px, 9vw, 130px); }
 .next-copy .meta { margin-bottom: 8px; }
 .next-copy h2 { margin-bottom: 18px; font-size: clamp(2.65rem, 5.1vw, 5rem); }
