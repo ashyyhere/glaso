@@ -129,6 +129,40 @@ find('reset').addEventListener('click', () => {
   updateAngles();
 });
 
+let drag;
+preview.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  drag = { id: event.pointerId, x: event.clientX, y: event.clientY, pose: angles() };
+  preview.setPointerCapture(event.pointerId);
+});
+
+preview.addEventListener('pointermove', event => {
+  if (drag?.id !== event.pointerId) return;
+  const sensitivity = 90 / preview.clientWidth;
+  const next = [
+    drag.pose[0] - (event.clientY - drag.y) * sensitivity,
+    drag.pose[1] + (event.clientX - drag.x) * sensitivity,
+  ];
+  next.forEach((value, index) => { sliders[index].value = Math.round(value); });
+  updateAngles();
+});
+
+preview.addEventListener('lostpointercapture', () => { drag = null; });
+
+const ticker = document.querySelector('.ticker');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let scrollFrame;
+window.addEventListener('scroll', () => {
+  if (reduceMotion.matches || scrollFrame) return;
+  scrollFrame = requestAnimationFrame(() => {
+    const { top, bottom } = ticker.getBoundingClientRect();
+    if (top < innerHeight && bottom > 0) {
+      ticker.style.setProperty('--scroll-shift', (top - innerHeight) * .42 + 'px');
+    }
+    scrollFrame = null;
+  });
+}, { passive: true });
+
 exportButton.addEventListener('click', async () => {
   if (loadingArtwork || exporting) return;
   exporting = true;
