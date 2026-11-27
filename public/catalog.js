@@ -22,7 +22,7 @@ function catalog(endpoint, parameters) {
       delete window[callback];
       script.remove();
       if (error) reject(error);
-      else resolve(data.results ?? []);
+      else resolve(data?.results ?? []);
     };
     window[callback] = data => finish(null, data);
     script.onerror = () => finish(new Error('Catalog connection failed'));
@@ -71,4 +71,3 @@ export async function loadArtwork(path) {
     return large === path ? null : loadImage(path).catch(() => null);
   }
 }
-

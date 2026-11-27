@@ -7,6 +7,6 @@
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
-    "test": "node --check public/app.js && node --check public/catalog.js && node --check public/render.js && node --test scripts/render.test.mjs"
+    "test": "node --check public/app.js && node --check public/catalog.js && node --check public/render.js && node --test scripts/*.test.mjs"
   }
 }
