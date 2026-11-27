@@ -37,6 +37,12 @@ h1, h2 { font: 400 clamp(4.4rem, 9.5vw, 9.2rem)/.82 var(--serif); letter-spacing
 .button:disabled { opacity: .55; cursor: wait; }
 canvas { display: block; width: 100%; height: auto; background: #2b141e; }
 .showcase { max-width: 550px; width: 100%; justify-self: end; align-self: center; }
+.showcase-stage { position: relative; overflow: hidden; perspective: 880px; }
+#showcase { position: absolute; inset: 0; background: transparent; transform:
+  translateY(var(--card-slide, 0%))
+  rotateX(var(--card-tilt, 0deg))
+  rotateY(var(--card-turn, 0deg))
+  rotateZ(var(--card-roll, 0deg)); }
 figcaption { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding: 10px 0; }
 figcaption a { white-space: nowrap; }
 .scroll-cue { display: inline-flex; width: max-content; gap: 9px; align-items: center; grid-column: 1 / -1; min-height: 60px; text-decoration: none; font-weight: 600; }
@@ -90,5 +96,6 @@ select, #export { width: 100%; margin-top: 8px; }
   html { scroll-behavior: auto; }
   .scroll-arrow, .signature::after { animation: none; }
   .signature::after { display: none; }
+  #showcase { transform: none; }
   .moving-type div:first-child, .moving-type div:last-child { transform: none; }
 }

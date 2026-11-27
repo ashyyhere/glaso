@@ -215,11 +215,19 @@ function meshTriangle(ctx, image, source, target) {
   ctx.restore();
 }
 
-export function drawCard(canvas, track, artwork, angles) {
+export function drawBackdrop(canvas, artwork) {
   const ctx = canvas.getContext('2d');
   const scale = canvas.width / SIZE;
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
   backdrop(ctx, artwork, scale);
+}
+
+export function drawCard(canvas, track, artwork, angles, { transparent = false } = {}) {
+  const ctx = canvas.getContext('2d');
+  const scale = canvas.width / SIZE;
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  if (transparent) ctx.clearRect(0, 0, SIZE, SIZE);
+  else backdrop(ctx, artwork, scale);
   const image = panel(track, artwork, scale);
   const layer = document.createElement('canvas');
   layer.width = canvas.width;
